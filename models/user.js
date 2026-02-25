@@ -15,6 +15,20 @@ const userSchema = new mongoose.Schema(
     // ✅ photos list (URLs)
     photos: { type: [String], default: [] },
 
+    // Access control and moderation status
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+      index: true,
+    },
+    status: {
+      type: String,
+      enum: ["active", "banned"],
+      default: "active",
+      index: true,
+    },
+
     // Forgot password via OTP
     resetOtpHash: { type: String, default: null },
     resetOtpExpiresAt: { type: Date, default: null },
