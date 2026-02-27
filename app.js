@@ -29,7 +29,7 @@ app.use("/discovery", discoveryRoutes);
 app.use("/swipes", swipeRoutes);
 app.use("/matches", matchRoutes);
 
-const port = 3001;
+const port = 3000;
 
 // ✅ Socket.IO setup
 const server = http.createServer(app);
