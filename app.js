@@ -1,5 +1,6 @@
 // backedNodeBlik/app.js
 const express = require("express");
+const cors = require("cors");
 const path = require("path");
 const http = require("http");
 const { Server } = require("socket.io");
@@ -17,6 +18,7 @@ const app = express();
 connectDB();
 
 app.use(express.json());
+app.use(cors());
 
 // serve uploaded images publicly
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
@@ -67,7 +69,7 @@ io.on("connection", (socket) => {
 app.set("io", io);
 
 server.listen(port, "0.0.0.0", () => {
-  console.log("Server running on port 3000");
+  console.log(`✅ Server running on port ${port}`);
 });
 
 module.exports = app;

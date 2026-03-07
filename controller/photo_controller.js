@@ -4,14 +4,16 @@ const uploadPhoto = async (req, res) => {
   try {
     if (!req.file) return res.status(400).json({ message: "No file uploaded" });
 
-    // build public URL
-    const url = `${req.protocol}://${req.get("host")}/uploads/${req.file.filename}`;
+    // Prefer configured public URL, otherwise derive from incoming request host.
+    const baseUrl = process.env.PUBLIC_URL || `${req.protocol}://${req.get("host")}`;
+    const url = `${baseUrl}/uploads/${req.file.filename}`;
 
     const user = await User.findById(req.userId);
     if (!user) return res.status(404).json({ message: "User not found" });
 
     user.photos = user.photos || [];
-    user.photos.push(url);
+    // Keep most recently uploaded photo as the primary profile picture.
+    user.photos.unshift(url);
     await user.save();
 
     res.json({ photos: user.photos });
